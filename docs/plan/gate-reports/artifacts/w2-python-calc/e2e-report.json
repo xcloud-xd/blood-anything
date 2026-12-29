@@ -1,0 +1,217 @@
+{
+  "tool": "blood-anything/run_blood_e2e.py",
+  "status": "PASS",
+  "inputs": {
+    "source": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\calc_cli",
+    "case": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\cases\\python-calc",
+    "port": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\cases\\python-calc\\blood",
+    "blood": "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+    "blood_found": "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+    "out": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-calc",
+    "case_count": 4
+  },
+  "stages": [
+    {
+      "name": "record-source",
+      "status": "PASS",
+      "description": "Run source fixture commands and compare to expected cases.",
+      "evidence": {
+        "commands": [
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "calc.py"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "calc.py",
+            "-7",
+            "2"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "calc.py",
+            "7",
+            "-2"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "calc.py",
+            "-7",
+            "-2"
+          ]
+        ],
+        "exit_code": 0,
+        "cases_total": 4,
+        "cases_passed": 4,
+        "log": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-calc\\record-source.json"
+      }
+    },
+    {
+      "name": "blood-check",
+      "status": "PASS",
+      "description": "Run `blood check` on port package.",
+      "evidence": {
+        "command": [
+          "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+          "check"
+        ],
+        "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\cases\\python-calc\\blood",
+        "exit_code": 0,
+        "stdout": "ok: check\n",
+        "stderr": "",
+        "log": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-calc\\blood-check.log"
+      }
+    },
+    {
+      "name": "blood-test",
+      "status": "PASS",
+      "description": "Run `blood test --engine vm` on port package.",
+      "evidence": {
+        "command": [
+          "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+          "test",
+          "--engine",
+          "vm"
+        ],
+        "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\cases\\python-calc\\blood",
+        "exit_code": 0,
+        "stdout": "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0\n",
+        "stderr": "",
+        "counts": {
+          "listed": 0,
+          "picked": 4,
+          "executed": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "refused": 0
+        },
+        "log": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-calc\\blood-test.log"
+      }
+    },
+    {
+      "name": "blood-run",
+      "status": "PASS",
+      "description": "Run `blood run main.blood` for each case (native; may be BLOCKED without clang).",
+      "evidence": {
+        "commands": [
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood",
+            "--",
+            "-7",
+            "2"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood",
+            "--",
+            "7",
+            "-2"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood",
+            "--",
+            "-7",
+            "-2"
+          ]
+        ],
+        "exit_code": 0,
+        "results": [
+          {
+            "id": "calc_cli.default",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood"
+            ],
+            "exit_code": 0,
+            "stdout": "3 1\n",
+            "stderr": "",
+            "ok": true,
+            "blocked": false
+          },
+          {
+            "id": "calc_cli.neg_floor",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood",
+              "--",
+              "-7",
+              "2"
+            ],
+            "exit_code": 0,
+            "stdout": "-4 1\n",
+            "stderr": "",
+            "ok": true,
+            "blocked": false
+          },
+          {
+            "id": "calc_cli.neg_divisor",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood",
+              "--",
+              "7",
+              "-2"
+            ],
+            "exit_code": 0,
+            "stdout": "-4 -1\n",
+            "stderr": "",
+            "ok": true,
+            "blocked": false
+          },
+          {
+            "id": "calc_cli.both_neg",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood",
+              "--",
+              "-7",
+              "-2"
+            ],
+            "exit_code": 0,
+            "stdout": "3 -1\n",
+            "stderr": "",
+            "ok": true,
+            "blocked": false
+          }
+        ],
+        "log": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-calc\\blood-run.json",
+        "note": null
+      }
+    },
+    {
+      "name": "diff-gate",
+      "status": "PASS",
+      "description": "Diff source record vs blood evidence and gate.",
+      "evidence": {
+        "exit_code": 0,
+        "required": {
+          "record-source": "PASS",
+          "blood-check": "PASS",
+          "blood-test": "PASS"
+        },
+        "blood_run_status": "PASS",
+        "note": "Gate requires source record match + blood check + blood test (vm). Native blood run reported separately."
+      }
+    }
+  ],
+  "gate": {
+    "pass": true,
+    "fake_green": false,
+    "next": null
+  }
+}

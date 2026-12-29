@@ -1,0 +1,11 @@
+{
+  // Only rules the existing corpus systematically violates are disabled.
+  // MD013 (line-length): corpus uses unwrapped one-line paragraphs,
+  //   long tables, URLs and commands (1059 hits, 31/32 files at adoption).
+  // MD060 (table-column-style): corpus uses compact `|---|` separators
+  //   with spaced cells (851 hits, 19 files); rule infers "compact"
+  //   from the separator and flags every pipe.
+  // All other default rules stay enabled.
+  "MD013": false,
+  "MD060": false
+}

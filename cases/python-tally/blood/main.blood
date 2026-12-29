@@ -1,0 +1,55 @@
+namespace tally.main
+
+pub fn parse_or_none(raw: str) -> Option<i64> {
+    // parse_i64 names two failure types; Option drops either.
+    let r: Option<i64> = try std.num.parse_i64(raw);
+    r
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env } {
+    let argv = std.os.args();
+    let args = if argv.is_empty() {
+        let d = Vec.new<str>();
+        d.push("1");
+        d.push("2");
+        d.push("2");
+        d.push("3");
+        d
+    } else {
+        argv
+    };
+    // Map keeps insertion order until .remove, matching Python dict order here.
+    let counts = Map.new<str, i64>();
+    for raw in args {
+        let n = match parse_or_none(raw) {
+            .Some(v) => v,
+            .None => {
+                std.sys.Stdio.eprintln("error: invalid int: $raw");
+                return 2;
+            },
+        };
+        let key = if n % 2 == 0 { "even" } else { "odd" };
+        let prev = counts.lookup(key) ?? 0;
+        counts.insert(key, prev + 1);
+    }
+    let out = "";
+    for key in counts.keys_view() {
+        let v = counts.lookup(key) ?? 0;
+        let part = std.text.concat(key, std.text.concat("=", std.text.show(v)));
+        out = if out.is_empty() { part } else { std.text.concat(out, std.text.concat(" ", part)) };
+    }
+    std.sys.Stdio.write_out(std.text.concat(out, "\n")) ?? ();
+    0
+}
+
+test "parse valid" {
+    assert parse_or_none("12") == .Some(12);
+}
+
+test "parse invalid" {
+    assert parse_or_none("abc") == .None;
+}
+
+test "parse negative" {
+    assert parse_or_none("-3") == .Some(-3);
+}

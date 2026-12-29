@@ -1,0 +1,5 @@
+{"id":"tally_cli.default","fixture":"fixtures/python/tally_cli","source_cmd":["python","tally.py"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"odd=2 even=2\n","stderr":""},"notes":"no args default list 1 2 2 3; insertion order odd first"}
+{"id":"tally_cli.neg_first","fixture":"fixtures/python/tally_cli","source_cmd":["python","tally.py","2","4","3"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"even=2 odd=1\n","stderr":""},"notes":"insertion order even first"}
+{"id":"tally_cli.single_neg","fixture":"fixtures/python/tally_cli","source_cmd":["python","tally.py","-3"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"odd=1\n","stderr":""},"notes":"negative odd operand"}
+{"id":"tally_cli.zero_even","fixture":"fixtures/python/tally_cli","source_cmd":["python","tally.py","0","-4"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"even=2\n","stderr":""},"notes":"zero and negative even"}
+{"id":"tally_cli.invalid_int","fixture":"fixtures/python/tally_cli","source_cmd":["python","tally.py","abc"],"stdin":"","env":{},"expect":{"exit_code":2,"stdout":"","stderr":"error: invalid int: abc\n"},"notes":"error path: parse failure -> stderr + exit 2"}

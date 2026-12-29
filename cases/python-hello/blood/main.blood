@@ -1,0 +1,21 @@
+namespace hello.main
+
+pub fn greet(name: str) -> str {
+    std.text.concat("Hello, ", std.text.concat(name, "!"))
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let name = match std.sys.Env.arg(0) {
+        .Some(n) => n,
+        .None => "world",
+    };
+    std.sys.Stdio.write_out(std.text.concat(greet(name), "\n")) ?;
+}
+
+test "greet world" {
+    assert greet("world") == "Hello, world!";
+}
+
+test "greet Alice" {
+    assert greet("Alice") == "Hello, Alice!";
+}

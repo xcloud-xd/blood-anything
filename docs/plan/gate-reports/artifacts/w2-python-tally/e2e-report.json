@@ -1,0 +1,244 @@
+{
+  "tool": "blood-anything/run_blood_e2e.py",
+  "status": "PASS",
+  "inputs": {
+    "source": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\tally_cli",
+    "case": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\cases\\python-tally",
+    "port": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\cases\\python-tally\\blood",
+    "blood": "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+    "blood_found": "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+    "out": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-tally",
+    "case_count": 5
+  },
+  "stages": [
+    {
+      "name": "record-source",
+      "status": "PASS",
+      "description": "Run source fixture commands and compare to expected cases.",
+      "evidence": {
+        "commands": [
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tally.py"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tally.py",
+            "2",
+            "4",
+            "3"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tally.py",
+            "-3"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tally.py",
+            "0",
+            "-4"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tally.py",
+            "abc"
+          ]
+        ],
+        "exit_code": 0,
+        "cases_total": 5,
+        "cases_passed": 5,
+        "log": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-tally\\record-source.json"
+      }
+    },
+    {
+      "name": "blood-check",
+      "status": "PASS",
+      "description": "Run `blood check` on port package.",
+      "evidence": {
+        "command": [
+          "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+          "check"
+        ],
+        "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\cases\\python-tally\\blood",
+        "exit_code": 0,
+        "stdout": "ok: check\n",
+        "stderr": "",
+        "log": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-tally\\blood-check.log"
+      }
+    },
+    {
+      "name": "blood-test",
+      "status": "PASS",
+      "description": "Run `blood test --engine vm` on port package.",
+      "evidence": {
+        "command": [
+          "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+          "test",
+          "--engine",
+          "vm"
+        ],
+        "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\cases\\python-tally\\blood",
+        "exit_code": 0,
+        "stdout": "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0\n",
+        "stderr": "",
+        "counts": {
+          "listed": 0,
+          "picked": 3,
+          "executed": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "refused": 0
+        },
+        "log": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-tally\\blood-test.log"
+      }
+    },
+    {
+      "name": "blood-run",
+      "status": "PASS",
+      "description": "Run `blood run main.blood` for each case (native; may be BLOCKED without clang).",
+      "evidence": {
+        "commands": [
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood",
+            "--",
+            "2",
+            "4",
+            "3"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood",
+            "--",
+            "-3"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood",
+            "--",
+            "0",
+            "-4"
+          ],
+          [
+            "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+            "run",
+            "main.blood",
+            "--",
+            "abc"
+          ]
+        ],
+        "exit_code": 0,
+        "results": [
+          {
+            "id": "tally_cli.default",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood"
+            ],
+            "exit_code": 0,
+            "stdout": "odd=2 even=2\n",
+            "stderr": "",
+            "ok": true,
+            "blocked": false
+          },
+          {
+            "id": "tally_cli.neg_first",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood",
+              "--",
+              "2",
+              "4",
+              "3"
+            ],
+            "exit_code": 0,
+            "stdout": "even=2 odd=1\n",
+            "stderr": "",
+            "ok": true,
+            "blocked": false
+          },
+          {
+            "id": "tally_cli.single_neg",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood",
+              "--",
+              "-3"
+            ],
+            "exit_code": 0,
+            "stdout": "odd=1\n",
+            "stderr": "",
+            "ok": true,
+            "blocked": false
+          },
+          {
+            "id": "tally_cli.zero_even",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood",
+              "--",
+              "0",
+              "-4"
+            ],
+            "exit_code": 0,
+            "stdout": "even=2\n",
+            "stderr": "",
+            "ok": true,
+            "blocked": false
+          },
+          {
+            "id": "tally_cli.invalid_int",
+            "command": [
+              "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+              "run",
+              "main.blood",
+              "--",
+              "abc"
+            ],
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "error: invalid int: abc\n",
+            "ok": true,
+            "blocked": false
+          }
+        ],
+        "log": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\docs\\plan\\gate-reports\\artifacts\\w2-python-tally\\blood-run.json",
+        "note": null
+      }
+    },
+    {
+      "name": "diff-gate",
+      "status": "PASS",
+      "description": "Diff source record vs blood evidence and gate.",
+      "evidence": {
+        "exit_code": 0,
+        "required": {
+          "record-source": "PASS",
+          "blood-check": "PASS",
+          "blood-test": "PASS"
+        },
+        "blood_run_status": "PASS",
+        "note": "Gate requires source record match + blood check + blood test (vm). Native blood run reported separately."
+      }
+    }
+  ],
+  "gate": {
+    "pass": true,
+    "fake_green": false,
+    "next": null
+  }
+}

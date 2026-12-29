@@ -1,0 +1,10 @@
+blood-anything
+
+This project is a clone/adaptation of rust-anything for the Blood language.
+Inspired by and structurally mirrored from:
+  rust-anything - https://github.com/erkamyaman/rust-anything (MIT, Copyright (c) 2026 Erk Am Yaman)
+
+Blood language/toolchain target (external; not built by this repo):
+  Blood - https://github.com/anomalyco/blood (MIT, Copyright (c) 2026 blood contributors)
+
+Attribution preserved in this NOTICE. See LICENSE-MIT for this repository's license text (copyright holder: xcloud-xd, per user confirmation 2026-12-29).

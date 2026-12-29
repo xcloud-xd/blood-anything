@@ -1,0 +1,45 @@
+[
+  {
+    "id": "hello_cli.default",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "hello.py"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\hello_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "Hello, world!\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "Hello, world!\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  },
+  {
+    "id": "hello_cli.arg",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "hello.py",
+      "Alice"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\hello_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "Hello, Alice!\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "Hello, Alice!\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  }
+]

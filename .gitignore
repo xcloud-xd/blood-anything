@@ -1,0 +1,11 @@
+# Reference clone (separate repo, must never be committed)
+rust-anything/
+# Tool caches / generated
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.tools/
+out/
+# Secrets
+.env*

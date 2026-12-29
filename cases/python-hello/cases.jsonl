@@ -1,0 +1,2 @@
+{"id":"hello_cli.default","fixture":"fixtures/python/hello_cli","source_cmd":["python","hello.py"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"Hello, world!\n","stderr":""},"notes":"baseline"}
+{"id":"hello_cli.arg","fixture":"fixtures/python/hello_cli","source_cmd":["python","hello.py","Alice"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"Hello, Alice!\n","stderr":""},"notes":"positional arg"}

@@ -1,0 +1,5 @@
+Package {
+    name: "calc-cli"
+    version: "0.1.0"
+    entry: "calc.main"
+}

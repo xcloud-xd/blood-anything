@@ -1,0 +1,53 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test deps
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Structure + tests
+        run: |
+          python scripts/check_structure.py
+          python -m pytest -q tests
+
+      - name: Bootstrap pinned Blood v0.0.26 (SHA256 verified)
+        run: |
+          python scripts/bootstrap_blood.py --platform linux-x86_64 --download --dest .tools/blood
+          echo "BLOOD_BIN=$(python -c "import sys; sys.path.insert(0, 'scripts'); from bootstrap_blood import find_blood_bin; from pathlib import Path; print(find_blood_bin(Path('.tools/blood')))")" >> "$GITHUB_ENV"
+
+      - name: Validate cases + e2e python-hello
+        run: |
+          python scripts/validate_cases.py --case cases/python-hello
+          python scripts/run_blood_e2e.py --source fixtures/python/hello_cli --case cases/python-hello --blood "$BLOOD_BIN" --out out/w1-python-hello
+          # Native blood run may be BLOCKED when clang is unavailable (e.g. Windows); Linux runner has clang.
+          cat out/w1-python-hello/e2e-report.json
+
+      - name: Install clang (native blood run evidence)
+        run: |
+          if ! command -v clang >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y clang
+          fi
+          clang --version
+          python scripts/run_blood_e2e.py --source fixtures/python/hello_cli --case cases/python-hello --blood "$BLOOD_BIN" --out out/w1-python-hello-native
+          cat out/w1-python-hello-native/e2e-report.json

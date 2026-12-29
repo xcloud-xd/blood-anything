@@ -1,0 +1,4 @@
+{"id":"calc_cli.default","fixture":"fixtures/python/calc_cli","source_cmd":["python","calc.py"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"3 1\n","stderr":""},"notes":"missing args default a=7 b=2"}
+{"id":"calc_cli.neg_floor","fixture":"fixtures/python/calc_cli","source_cmd":["python","calc.py","-7","2"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"-4 1\n","stderr":""},"notes":"Python floor div/mod traps: Blood trunc gives -3 -1"}
+{"id":"calc_cli.neg_divisor","fixture":"fixtures/python/calc_cli","source_cmd":["python","calc.py","7","-2"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"-4 -1\n","stderr":""},"notes":"negative divisor trap"}
+{"id":"calc_cli.both_neg","fixture":"fixtures/python/calc_cli","source_cmd":["python","calc.py","-7","-2"],"stdin":"","env":{},"expect":{"exit_code":0,"stdout":"3 -1\n","stderr":""},"notes":"both negative"}

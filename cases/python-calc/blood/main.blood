@@ -1,0 +1,50 @@
+namespace calc.main
+
+// Blood / and % truncate toward zero; Python floors. Adjust when remainder
+// and divisor have opposite signs.
+pub fn floor_div(a: i64, b: i64) -> i64 {
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) { q - 1 } else { q }
+}
+
+pub fn floor_mod(a: i64, b: i64) -> i64 {
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) { r + b } else { r }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let a = match std.sys.Env.arg(0) {
+        .Some(raw) => std.num.parse_i64(raw)?,
+        .None => 7,
+    };
+    let b = match std.sys.Env.arg(1) {
+        .Some(raw) => std.num.parse_i64(raw)?,
+        .None => 2,
+    };
+    let out = std.text.concat(
+        std.text.show(floor_div(a, b)),
+        std.text.concat(" ", std.text.concat(std.text.show(floor_mod(a, b)), "\n")),
+    );
+    std.sys.Stdio.write_out(out) ?;
+}
+
+test "floor negative numerator" {
+    assert floor_div(-7, 2) == -4;
+    assert floor_mod(-7, 2) == 1;
+}
+
+test "floor negative divisor" {
+    assert floor_div(7, -2) == -4;
+    assert floor_mod(7, -2) == -1;
+}
+
+test "floor both negative" {
+    assert floor_div(-7, -2) == 3;
+    assert floor_mod(-7, -2) == -1;
+}
+
+test "positive unchanged" {
+    assert floor_div(7, 2) == 3;
+    assert floor_mod(7, 2) == 1;
+}

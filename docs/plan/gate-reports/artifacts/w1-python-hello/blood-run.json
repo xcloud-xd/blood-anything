@@ -1,0 +1,30 @@
+[
+  {
+    "id": "hello_cli.default",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood"
+    ],
+    "exit_code": 0,
+    "stdout": "Hello, world!\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  },
+  {
+    "id": "hello_cli.arg",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood",
+      "--",
+      "Alice"
+    ],
+    "exit_code": 0,
+    "stdout": "Hello, Alice!\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  }
+]

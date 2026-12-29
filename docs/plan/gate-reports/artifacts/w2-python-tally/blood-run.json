@@ -1,0 +1,78 @@
+[
+  {
+    "id": "tally_cli.default",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood"
+    ],
+    "exit_code": 0,
+    "stdout": "odd=2 even=2\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  },
+  {
+    "id": "tally_cli.neg_first",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood",
+      "--",
+      "2",
+      "4",
+      "3"
+    ],
+    "exit_code": 0,
+    "stdout": "even=2 odd=1\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  },
+  {
+    "id": "tally_cli.single_neg",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood",
+      "--",
+      "-3"
+    ],
+    "exit_code": 0,
+    "stdout": "odd=1\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  },
+  {
+    "id": "tally_cli.zero_even",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood",
+      "--",
+      "0",
+      "-4"
+    ],
+    "exit_code": 0,
+    "stdout": "even=2\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  },
+  {
+    "id": "tally_cli.invalid_int",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood",
+      "--",
+      "abc"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "error: invalid int: abc\n",
+    "ok": true,
+    "blocked": false
+  }
+]

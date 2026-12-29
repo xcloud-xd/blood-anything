@@ -1,0 +1,114 @@
+[
+  {
+    "id": "tally_cli.default",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tally.py"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\tally_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "odd=2 even=2\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "odd=2 even=2\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  },
+  {
+    "id": "tally_cli.neg_first",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tally.py",
+      "2",
+      "4",
+      "3"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\tally_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "even=2 odd=1\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "even=2 odd=1\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  },
+  {
+    "id": "tally_cli.single_neg",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tally.py",
+      "-3"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\tally_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "odd=1\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "odd=1\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  },
+  {
+    "id": "tally_cli.zero_even",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tally.py",
+      "0",
+      "-4"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\tally_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "even=2\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "even=2\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  },
+  {
+    "id": "tally_cli.invalid_int",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tally.py",
+      "abc"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\tally_cli",
+    "exit_code": 2,
+    "expected": {
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "error: invalid int: abc\n"
+    },
+    "actual": {
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "error: invalid int: abc\n"
+    },
+    "stderr": "error: invalid int: abc\n"
+  }
+]

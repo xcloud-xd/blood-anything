@@ -1,0 +1,63 @@
+[
+  {
+    "id": "calc_cli.default",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood"
+    ],
+    "exit_code": 0,
+    "stdout": "3 1\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  },
+  {
+    "id": "calc_cli.neg_floor",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood",
+      "--",
+      "-7",
+      "2"
+    ],
+    "exit_code": 0,
+    "stdout": "-4 1\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  },
+  {
+    "id": "calc_cli.neg_divisor",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood",
+      "--",
+      "7",
+      "-2"
+    ],
+    "exit_code": 0,
+    "stdout": "-4 -1\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  },
+  {
+    "id": "calc_cli.both_neg",
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Temp\\blood-anything\\blood-0.0.26\\bin\\blood.exe",
+      "run",
+      "main.blood",
+      "--",
+      "-7",
+      "-2"
+    ],
+    "exit_code": 0,
+    "stdout": "3 -1\n",
+    "stderr": "",
+    "ok": true,
+    "blocked": false
+  }
+]

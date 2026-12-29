@@ -1,0 +1,92 @@
+[
+  {
+    "id": "calc_cli.default",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "calc.py"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\calc_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "3 1\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "3 1\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  },
+  {
+    "id": "calc_cli.neg_floor",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "calc.py",
+      "-7",
+      "2"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\calc_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "-4 1\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "-4 1\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  },
+  {
+    "id": "calc_cli.neg_divisor",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "calc.py",
+      "7",
+      "-2"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\calc_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "-4 -1\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "-4 -1\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  },
+  {
+    "id": "calc_cli.both_neg",
+    "ok": true,
+    "command": [
+      "C:\\Users\\Xcloud\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "calc.py",
+      "-7",
+      "-2"
+    ],
+    "cwd": "C:\\Users\\Xcloud\\Desktop\\blood-anything\\fixtures\\python\\calc_cli",
+    "exit_code": 0,
+    "expected": {
+      "exit_code": 0,
+      "stdout": "3 -1\n",
+      "stderr": ""
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "3 -1\n",
+      "stderr": ""
+    },
+    "stderr": ""
+  }
+]
