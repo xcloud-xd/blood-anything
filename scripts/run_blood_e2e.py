@@ -175,9 +175,10 @@ def main(argv: list[str]) -> int:
     if out:
         out.mkdir(parents=True, exist_ok=True)
 
-    blood_path = shutil.which(args.blood) or (
-        str(Path(args.blood).resolve()) if Path(args.blood).exists() else None
-    )
+    blood_path = shutil.which(args.blood)
+    if not blood_path:
+        p = Path(args.blood)
+        blood_path = str(p.resolve()) if p.exists() else None
     cases = load_cases(case_dir)
     if args.port:
         blood_pkg = (
