@@ -19,6 +19,12 @@ BLOOD = Path(
         r"C:\Users\Xcloud\AppData\Local\Temp\blood-anything\blood-0.0.26\bin\blood.exe",
     )
 )
+import pytest
+
+
+def _require_blood() -> None:
+    if not BLOOD.exists():
+        pytest.skip(f"blood binary not found: {BLOOD} (set BLOOD_BIN)")
 
 
 def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
@@ -28,6 +34,7 @@ def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess[
 
 
 def test_e2e_python_hello_produces_passing_report(tmp_path: Path) -> None:
+    _require_blood()
     out = tmp_path / "out"
     cmd = [
         sys.executable,
@@ -71,7 +78,10 @@ def test_e2e_python_hello_produces_passing_report(tmp_path: Path) -> None:
         assert "exit_code" in ev or "commands" in ev
 
 
-def test_e2e_python_calc_floor_trap_produces_passing_report(tmp_path: Path) -> None:
+def test_e2e_python_calc_floor_trap_produces_passing_report(
+    tmp_path: Path,
+) -> None:
+    _require_blood()
     out = tmp_path / "out"
     cmd = [
         sys.executable,
@@ -150,6 +160,7 @@ def test_case_output_ok_compares_stderr_too() -> None:
 def test_e2e_python_tally_error_and_order_produces_passing_report(
     tmp_path: Path,
 ) -> None:
+    _require_blood()
     out = tmp_path / "out"
     cmd = [
         sys.executable,
@@ -178,6 +189,7 @@ def test_e2e_python_tally_error_and_order_produces_passing_report(
 
 
 def test_e2e_explicit_port_dir_override(tmp_path: Path) -> None:
+    _require_blood()
     import shutil
 
     port = tmp_path / "port"
