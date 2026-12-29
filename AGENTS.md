@@ -5,7 +5,7 @@
 - **Name:** `blood-anything`
 - **Status:** greenfield (no implementation yet). This file is the source of truth until code and docs exist.
 - **Mission:** Build **blood-anything** — a **clone/adaptation of [`rust-anything`](https://github.com/erkamyaman/rust-anything) for the Blood language**. Same structure/layout/skill shape as rust-anything, adapted so it makes **existing code run in Blood** (evidence-gated porting).
-- **Hard boundary:** **Blood already exists** (OpenCode/anomalyco: `https://github.com/anomalyco/blood`, `https://blood-lang.org`, MIT, C, pre-alpha). This repo does **NOT** design/build the Blood language, compiler, runtime, or stdlib. It builds the porting workflow/tooling around the real `blood` toolchain.
+- **Boundary (user override):** Blood exists upstream (https://github.com/anomalyco/blood). Copy/adapt rust-anything into blood-anything for Blood language. If something exists, do not create it.
 
 ## North Star
 

@@ -137,9 +137,9 @@
     {
       "id": "rust-crates",
       "source": "crates/ + src/ + Cargo.toml + Cargo.lock",
-      "target": "N/A",
-      "status": "not_applicable",
-      "reason": "Rust product implementation; blood-anything is skill-first porting workflow, no Rust crate."
+      "target": "crates/ + src/ + Cargo.toml + Cargo.lock",
+      "status": "adapted",
+      "reason": "Copied from rust-anything (literal)."
     },
     {
       "id": "rust-runtime-tests",
@@ -151,30 +151,30 @@
     {
       "id": "npm-package",
       "source": "npm/",
-      "target": "N/A",
-      "status": "not_applicable",
-      "reason": "Rust/npm packaging not in scope until explicit product decision."
+      "target": "npm/",
+      "status": "adapted",
+      "reason": "Copied from rust-anything (literal)."
     },
     {
       "id": "website-demo",
       "source": "website/ + demo/ + directory/",
-      "target": "N/A",
-      "status": "not_applicable",
-      "reason": "Product site/demo out of scope for current porting pipeline."
+      "target": "website/ + demo/ + directory/",
+      "status": "adapted",
+      "reason": "Copied from rust-anything (literal)."
     },
     {
       "id": "claude-plugin",
       "source": ".claude-plugin/ + plugin/ + .agents/ + .mcp.json",
-      "target": "N/A",
-      "status": "not_applicable",
-      "reason": "Claude-specific packaging; opencode system requested instead."
+      "target": ".claude-plugin/ + plugin/ + .agents/ + .mcp.json",
+      "status": "adapted",
+      "reason": "Copied from rust-anything (literal)."
     },
     {
       "id": "hooks-tooling",
       "source": ".githooks/ + hk.pkl + mise.toml + flake.nix + .coderabbit.yaml",
-      "target": "N/A",
-      "status": "not_applicable",
-      "reason": "Rust/dev-env specific; evaluate individually if needed."
+      "target": ".githooks/ + hk.pkl + mise.toml + flake.nix + .coderabbit.yaml + .cargo/",
+      "status": "adapted",
+      "reason": "Copied from rust-anything (literal)."
     },
     {
       "id": "community-meta",
@@ -186,9 +186,9 @@
     {
       "id": "server-json",
       "source": "server.json",
-      "target": "N/A",
-      "status": "not_applicable",
-      "reason": "Rust MCP/server artifact not applicable."
+      "target": "server.json",
+      "status": "adapted",
+      "reason": "Copied from rust-anything (literal)."
     },
     {
       "id": "evals",
