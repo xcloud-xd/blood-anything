@@ -9,3 +9,6 @@ tests/fixtures/cli/**/input.txt text eol=lf
 
 * linguist-detectable=false
 *.rs linguist-detectable
+*.blood linguist-detectable linguist-language=Blood
+
+@185@

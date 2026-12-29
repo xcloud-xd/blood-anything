@@ -1,0 +1,54 @@
+fn check(path: str) -> bool needs { std.sys.Fs } {
+    try {
+        std.sys.Fs.exists(path)?
+    } catch {
+        std.sys.IoError { .. } => false,
+    }
+}
+
+fn out(s: str) needs { std.sys.Stdio } {
+    try {
+        std.sys.Stdio.write_out(s)?;
+    } catch {
+        std.sys.IoError { .. } => (),
+    }
+}
+
+fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } {
+    let req = [
+        "docs/plan/00-master-plan.md",
+        "docs/plan/01-language-design.md",
+        "docs/plan/02-compiler-architecture.md",
+        "docs/plan/03-runtime-stdlib.md",
+        "docs/plan/04-toolchain.md",
+        "docs/plan/05-security-supply-chain.md",
+        "docs/plan/06-testing-benchmarks.md",
+        "docs/plan/07-docs-community-release.md",
+        "docs/plan/08-swarm-execution-map.md",
+        "docs/plan/09-risks-open-questions.md",
+        "docs/plan/quality-gates.md",
+        "docs/plan/map.md",
+        "docs/decisions/ADR-0001-project-charter.md",
+        "templates/MAP.md",
+    ];
+    let missing: i32 = 0;
+    let i: u64 = 0;
+    while i < req.len() {
+        let p = req[i];
+        if !check(p) {
+            out("MISSING: ");
+            out(p);
+            out("\n");
+            missing = missing + 1;
+        }
+        i = i + 1;
+    }
+    if missing > 0 {
+        out("FAIL structure: missing required paths\n");
+        1u8
+    } else {
+        out("PASS structure: 14 required paths present\n");
+        0u8
+    }
+}
+

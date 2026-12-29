@@ -36,6 +36,10 @@ jobs:
           python scripts/bootstrap_blood.py --platform linux-x86_64 --download --dest .tools/blood
           echo "BLOOD_BIN=$(python -c "import sys; sys.path.insert(0, 'scripts'); from bootstrap_blood import find_blood_bin; from pathlib import Path; print(find_blood_bin(Path('.tools/blood')))")" >> "$GITHUB_ENV"
 
+      - name: Blood-native structure gate
+        run: |
+          "$BLOOD_BIN" run scripts/check_structure.blood
+
       - name: Validate cases + e2e python-hello
         run: |
           python scripts/validate_cases.py --case cases/python-hello
