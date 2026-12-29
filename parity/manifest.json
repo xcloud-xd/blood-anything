@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "mission": "Track parity work from rust-anything to blood-anything (Blood language). blood-anything is skill-first porting workflow; do not copy Rust/Blood compiler internals.",
+  "source_root": "rust-anything",
+  "target_root": ".",
+  "rules": {
+    "status_values": [
+      "done",
+      "adapted",
+      "pending",
+      "not_applicable",
+      "blocked"
+    ],
+    "done_means": "Target exists and satisfies intent for blood-anything scope.",
+    "not_applicable_means": "Source is Rust-product-specific or conflicts with AGENTS boundary; keep reason."
+  },
+  "items": [
+    {
+      "id": "skill-core",
+      "source": "skills/rust-anything/SKILL.md",
+      "target": "skills/blood-anything/SKILL.md",
+      "status": "adapted",
+      "reason": "Core skill adapted for Blood pipeline."
+    },
+    {
+      "id": "skill-whole-app",
+      "source": "skills/rust-anything/whole-app.md",
+      "target": "skills/blood-anything/whole-app.md",
+      "status": "adapted",
+      "reason": "Whole-app flow adapted."
+    },
+    {
+      "id": "skill-new-app",
+      "source": "skills/rust-anything/new-app.md",
+      "target": "skills/blood-anything/new-app.md",
+      "status": "adapted",
+      "reason": "New-app flow adapted."
+    },
+    {
+      "id": "skill-languages",
+      "source": "skills/rust-anything (python references/pattern)",
+      "target": "skills/blood-anything/languages/python.md",
+      "status": "adapted",
+      "reason": "Python playbook present; add more languages as needed."
+    },
+    {
+      "id": "scripts-porting",
+      "source": "scripts/",
+      "target": "scripts/",
+      "status": "adapted",
+      "reason": "Blood porting/e2e/bootstrap/validate scripts implemented; not 1:1 Rust script names."
+    },
+    {
+      "id": "tests",
+      "source": "tests/",
+      "target": "tests/",
+      "status": "adapted",
+      "reason": "Pytest suite covers structure/e2e/bootstrap/validators/record; expand with new slices."
+    },
+    {
+      "id": "cases-fixtures",
+      "source": "examples/",
+      "target": "cases/ + fixtures/",
+      "status": "adapted",
+      "reason": "Python hello/calc/tally slices + artifacts."
+    },
+    {
+      "id": "docs-plan",
+      "source": "docs/ + DECISIONS.md",
+      "target": "docs/plan/ + docs/decisions/",
+      "status": "adapted",
+      "reason": "Plan/gates/ADR adapted for blood-anything."
+    },
+    {
+      "id": "readme",
+      "source": "README.md",
+      "target": "README.md",
+      "status": "adapted",
+      "reason": "Blood-anything README present."
+    },
+    {
+      "id": "contributing",
+      "source": "CONTRIBUTING.md",
+      "target": "CONTRIBUTING.md",
+      "status": "adapted",
+      "reason": "Present; verify parity details when needed."
+    },
+    {
+      "id": "security",
+      "source": "SECURITY.md",
+      "target": "SECURITY.md",
+      "status": "adapted",
+      "reason": "Present."
+    },
+    {
+      "id": "changelog",
+      "source": "CHANGELOG.md",
+      "target": "CHANGELOG.md",
+      "status": "adapted",
+      "reason": "Present."
+    },
+    {
+      "id": "license",
+      "source": "LICENSE-MIT",
+      "target": "LICENSE-MIT + NOTICE",
+      "status": "done",
+      "reason": "License/NOTICE present; holder xcloud-xd confirmed."
+    },
+    {
+      "id": "github-workflow",
+      "source": ".github/workflows/",
+      "target": ".github/workflows/ci.yml",
+      "status": "adapted",
+      "reason": "CI wired and green on GitHub."
+    },
+    {
+      "id": "action-yml",
+      "source": "action.yml",
+      "target": "action.yml",
+      "status": "adapted",
+      "reason": "Present; may need Blood-specific review."
+    },
+    {
+      "id": "templates",
+      "source": "(implicit)",
+      "target": "templates/",
+      "status": "adapted",
+      "reason": "MAP template present."
+    },
+    {
+      "id": "parity-system",
+      "source": "(requested)",
+      "target": "parity/manifest.json + scripts/parity.py",
+      "status": "done",
+      "reason": "Machine-readable parity tracker + checker."
+    },
+    {
+      "id": "rust-crates",
+      "source": "crates/ + src/ + Cargo.toml + Cargo.lock",
+      "target": "N/A",
+      "status": "not_applicable",
+      "reason": "Rust product implementation; blood-anything is skill-first porting workflow, no Rust crate."
+    },
+    {
+      "id": "rust-runtime-tests",
+      "source": "tests/ (Rust)",
+      "target": "N/A",
+      "status": "not_applicable",
+      "reason": "Rust code tests; replaced by Python/porting tests."
+    },
+    {
+      "id": "npm-package",
+      "source": "npm/",
+      "target": "N/A",
+      "status": "not_applicable",
+      "reason": "Rust/npm packaging not in scope until explicit product decision."
+    },
+    {
+      "id": "website-demo",
+      "source": "website/ + demo/ + directory/",
+      "target": "N/A",
+      "status": "not_applicable",
+      "reason": "Product site/demo out of scope for current porting pipeline."
+    },
+    {
+      "id": "claude-plugin",
+      "source": ".claude-plugin/ + plugin/ + .agents/ + .mcp.json",
+      "target": "N/A",
+      "status": "not_applicable",
+      "reason": "Claude-specific packaging; opencode system requested instead."
+    },
+    {
+      "id": "hooks-tooling",
+      "source": ".githooks/ + hk.pkl + mise.toml + flake.nix + .coderabbit.yaml",
+      "target": "N/A",
+      "status": "not_applicable",
+      "reason": "Rust/dev-env specific; evaluate individually if needed."
+    },
+    {
+      "id": "community-meta",
+      "source": "CODE_OF_CONDUCT.md + CONTRIBUTORS.md + ACCESSIBILITY.md",
+      "target": "CODE_OF_CONDUCT.md + CONTRIBUTORS.md + ACCESSIBILITY.md",
+      "status": "adapted",
+      "reason": "Adapted for blood-anything (maintainer xcloud-xd, Blood/rust-anything attribution, CLI accessibility)."
+    },
+    {
+      "id": "server-json",
+      "source": "server.json",
+      "target": "N/A",
+      "status": "not_applicable",
+      "reason": "Rust MCP/server artifact not applicable."
+    },
+    {
+      "id": "evals",
+      "source": "evals/",
+      "target": "evals/score.py + tests/test_evals_score.py",
+      "status": "adapted",
+      "reason": "Blood-specific evidence scorer for e2e-report artifacts (no Rust eval harness copy)."
+    }
+  ]
+}
